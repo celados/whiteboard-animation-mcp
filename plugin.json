@@ -63,7 +63,7 @@
               "description": "Animate an attached picture: the host passes the image to create_drawing and the drawing card follows the job to completion.",
               "prompt": "Turn this picture into a hand-drawn whiteboard animation. (Attach any photo, sketch or illustration.)",
               "tools_triggered": "quote, create_drawing, get_drawing",
-              "expected_behavior": "Starts one drawing (1 credit) and shows the drawing card with its progress; within a few minutes the card plays the animation stroke by stroke and offers Open and Export."
+              "expected_behavior": "Starts one drawing (1 credit) and shows the drawing card with its progress; within a few minutes the card plays the animation stroke by stroke and offers Open and Download; Download saves an MP4 with the default export settings of the account."
             },
             {
               "description": "List the account's drawings, newest first.",
