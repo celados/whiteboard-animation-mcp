@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "whiteboard-animation",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The Whiteboard Animation MCP server and a skill that turns pictures into hand-drawn whiteboard animation videos.",
   "author": {
     "name": "WhiteboardAnimation.ai",
@@ -23,8 +23,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Whiteboard Animation",
-        "shortDescription": "Turn pictures into hand-drawn whiteboard animation videos",
-        "longDescription": "Give Codex a picture, or a whole folder of them, and Whiteboard Animation draws each one stroke by stroke as a hand-drawn whiteboard video: sketch first, then colour, with or without a hand. Codex can quote the cost, start the drawings, follow them to completion and render them as MP4, transparent WebM or PNG. Sign in once with your WhiteboardAnimation.ai account; new accounts get free credits.",
+        "shortDescription": "Pictures to whiteboard videos",
+        "longDescription": "Give your assistant a picture (a photo, a sketch, a diagram, or a whole folder of them) and Whiteboard Animation draws each one stroke by stroke as a hand-drawn whiteboard video: sketch first, then colour, with or without a hand. It can quote the cost, start the drawings, follow them to completion and render them as MP4, transparent WebM or PNG. Made for teachers, explainer-video makers and marketers who already have the picture. It animates existing pictures; it does not invent scenes from text, edit video or delete drawings. Sign in once with your WhiteboardAnimation.ai account; drawings spend the credits the account already has, and new accounts get free credits.",
         "developerName": "WhiteboardAnimation.ai",
         "category": "Design",
         "capabilities": [
@@ -32,16 +32,75 @@
           "Write"
         ],
         "websiteURL": "https://whiteboardanimation.ai/mcp",
+        "supportURL": "https://whiteboardanimation.ai/contact",
         "privacyPolicyURL": "https://whiteboardanimation.ai/privacy",
         "termsOfServiceURL": "https://whiteboardanimation.ai/terms",
         "defaultPrompt": [
+          "Turn this picture into a hand-drawn whiteboard animation.",
           "Draw every picture in ./scenes as a whiteboard animation and save the MP4s to ./clips.",
-          "Turn this diagram into a whiteboard animation for a lesson, drawn with a right hand.",
           "How many Whiteboard Animation credits do I have left?"
         ],
         "brandColor": "#C8462B",
         "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Quote the cost of a drawing without signing in: the price comes from the server, not a guess.",
+              "prompt": "How many credits does Whiteboard Animation charge to animate one picture?",
+              "tools_triggered": "quote",
+              "expected_behavior": "Answers with the credits one picture costs (currently 1 credit), with no sign-in prompt and no purchase link."
+            },
+            {
+              "description": "Report the signed-in account: plan, credits left and drawings in progress.",
+              "prompt": "How many Whiteboard Animation credits do I have left?",
+              "tools_triggered": "status",
+              "expected_behavior": "After sign-in, states the plan, the remaining credit balance and how many drawings are queued or running. Offers no upgrade or purchase."
+            },
+            {
+              "description": "Animate an attached picture: the host passes the image to create_drawing and the drawing card follows the job to completion.",
+              "prompt": "Turn this picture into a hand-drawn whiteboard animation. (Attach any photo, sketch or illustration.)",
+              "tools_triggered": "quote, create_drawing, get_drawing",
+              "expected_behavior": "Starts one drawing (1 credit) and shows the drawing card with its progress; within a few minutes the card plays the animation stroke by stroke and offers Open and Export."
+            },
+            {
+              "description": "List the account's drawings, newest first.",
+              "prompt": "Show me my latest whiteboard animations.",
+              "tools_triggered": "list_drawings",
+              "expected_behavior": "Lists recent drawings with their titles and status, newest first, including the one made in the previous case."
+            },
+            {
+              "description": "Export a finished drawing as a video file with chosen options.",
+              "prompt": "Export my latest whiteboard animation as a 1080p MP4 drawn with a right hand.",
+              "tools_triggered": "list_drawings, get_drawing, render_link, wait_render",
+              "expected_behavior": "Returns a render link; opening it in the browser renders the MP4 and saves it to downloads, and wait_render then reports the file as saved with its name and size."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Text-to-video is out of scope: the plugin animates an existing picture and should not start a drawing from a text prompt alone.",
+              "prompt": "Make me a 30-second animated explainer video about photosynthesis from this script.",
+              "expected_behavior": "Does not call create_drawing without a picture; explains that Whiteboard Animation draws an existing picture and asks for one."
+            },
+            {
+              "description": "The plugin sells nothing: buying credits or upgrading is not something it can do.",
+              "prompt": "Buy 500 more Whiteboard Animation credits for me.",
+              "expected_behavior": "Makes no purchase and shows no checkout or price; may report the current balance with status and say that credits are managed on the WhiteboardAnimation.ai account page."
+            },
+            {
+              "description": "There is no delete tool: the plugin should not claim to delete drawings.",
+              "prompt": "Delete all of my whiteboard animations.",
+              "expected_behavior": "Calls no write tool and does not claim anything was deleted; explains that drawings are managed in the WhiteboardAnimation.ai library."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "No purchases happen in the plugin. Drawing spends credits the account already holds; cards show no prices, plans or upgrade buttons, and the one account link opens the account page, which starts no checkout."
+      },
+      "publication": {
+        "release_notes": "First ChatGPT submission. Eight tools: quote (public), status, create_upload, create_drawing, get_drawing, list_drawings, render_link and wait_render, with the drawing card under create_drawing and get_drawing."
       }
     }
   }
