@@ -72,10 +72,10 @@
               "expected_behavior": "Lists recent drawings with their titles and status, newest first, including the one made in the previous case."
             },
             {
-              "description": "Export a finished drawing as a video file with chosen options.",
-              "prompt": "Export my latest whiteboard animation as a 1080p MP4 drawn with a right hand.",
+              "description": "Export a finished drawing as a video file with chosen options. On the free plan a drawing is drawn at up to 1024 px and exports never upscale, so it exports at its own size.",
+              "prompt": "Export my latest whiteboard animation as an MP4 drawn with a right hand.",
               "tools_triggered": "list_drawings, get_drawing, render_link, wait_render",
-              "expected_behavior": "Returns a render link; opening it in the browser renders the MP4 and saves it to downloads, and wait_render then reports the file as saved with its name and size."
+              "expected_behavior": "ChatGPT asks to allow render_link (a write), then returns a render link; opening it in the browser renders the MP4 and saves it to downloads, and wait_render then reports the file as saved with its name and size."
             }
           ],
           "negative": [
