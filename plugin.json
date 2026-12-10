@@ -45,6 +45,7 @@
         "logo": "./assets/logo.png"
       },
       "review": {
+        "demo_recording_url": "https://static.celados.com/whiteboard/9ee999e22514b24c/chatgpt-review-demo.mp4",
         "test_cases": {
           "positive": [
             {
