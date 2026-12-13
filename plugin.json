@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "description": "The Whiteboard Animation MCP server and a skill that turns pictures into hand-drawn whiteboard animation videos.",
   "author": {
-    "name": "WhiteboardAnimation.ai",
+    "name": "STACK CRAFT LLC",
     "url": "https://whiteboardanimation.ai",
     "email": "hello@whiteboardanimation.ai"
   },
@@ -25,7 +25,7 @@
         "displayName": "Whiteboard Animation",
         "shortDescription": "Pictures to whiteboard videos",
         "longDescription": "Give your assistant a picture (a photo, a sketch, a diagram, or a whole folder of them) and Whiteboard Animation draws each one stroke by stroke as a hand-drawn whiteboard video: sketch first, then colour, with or without a hand. It can quote the cost, start the drawings, follow them to completion and render them as MP4, transparent WebM or PNG. Made for teachers, explainer-video makers and marketers who already have the picture. It animates existing pictures; it does not invent scenes from text, edit video or delete drawings. Sign in once with your WhiteboardAnimation.ai account; drawings spend the credits the account already has, and new accounts get free credits.",
-        "developerName": "WhiteboardAnimation.ai",
+        "developerName": "STACK CRAFT LLC",
         "category": "Design",
         "capabilities": [
           "Read",
