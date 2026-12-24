@@ -136,7 +136,9 @@ Start it from the MCP servers list and sign in when asked.
 <details>
 <summary><b>Codex</b> (CLI and the ChatGPT desktop app)</summary>
 
-As a plugin, which adds the server and the skill:
+In the ChatGPT desktop app, install Whiteboard Animation from the Plugins page, connect your account, then start a new chat. Nothing else to add.
+
+From the command line, as a plugin, which adds the server and the skill:
 
 ```sh
 codex plugin marketplace add celados/whiteboard-animation-mcp
