@@ -7,7 +7,10 @@ description: Turn finished pictures into hand-drawn whiteboard animation videos 
 
 The `whiteboard-animation` MCP server (`https://mcp.whiteboardanimation.ai/mcp`) draws a finished picture stroke by stroke, sketch first and then colour, optionally with a hand, and renders it as MP4, transparent WebM or PNG.
 
-If its tools are not available, tell the user how to add the server (see the repository README) and stop.
+If its tools are not available, stop and tell the user why, by how this skill was installed:
+
+- From the ChatGPT or Codex plugin directory: the plugin brings its own connection, so never suggest `codex mcp add`. Ask the user to check that Whiteboard Animation is connected on the Plugins page and that connectors are not turned off (`apps = false` under `[features]` in `~/.codex/config.toml`), then restart the app and start a new chat.
+- Any other way: tell them how to add the server (see the repository README).
 
 ## Flow
 
